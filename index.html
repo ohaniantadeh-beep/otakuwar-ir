@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>OTAKU WAR | دنیای انیمه</title>
+<style>
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d29;--red:#e43b4f;--muted:#9aa4b5;--line:#252c39;--white:#f5f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,16,.91);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:21px;direction:ltr;white-space:nowrap}.logo b{color:var(--red)}
+nav{display:flex;gap:22px;color:#c5ccda;font-size:13px}nav a:hover{color:#fff}
+.menu-btn{display:none;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:9px;padding:7px 11px}
+.hero{padding:62px 0 42px}
+.hero-box{min-height:330px;border:1px solid #34232b;border-radius:24px;overflow:hidden;position:relative;
+background:radial-gradient(ellipse at 75% 40%,rgba(228,59,79,.28),transparent 38%),linear-gradient(115deg,#17121a,#101722 55%,#28121b);
+display:flex;align-items:center;padding:clamp(25px,6vw,65px)}
+.hero-box:after{content:"OTAKU";position:absolute;left:2%;bottom:-56px;font-size:clamp(100px,20vw,220px);font-weight:1000;letter-spacing:-10px;color:rgba(255,255,255,.035);direction:ltr;pointer-events:none}
+.hero-content{max-width:570px;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(228,59,79,.13);color:#ff8794;border:1px solid rgba(228,59,79,.35);padding:4px 12px;border-radius:30px;font-size:11px}
+h1{font-size:clamp(29px,5vw,48px);line-height:1.4;margin:13px 0}.hero p{color:#c0c6d2;font-size:14px;max-width:510px}
+.primary{display:inline-block;background:var(--red);color:white;border:0;border-radius:10px;padding:11px 20px;font-weight:bold;cursor:pointer;margin-top:12px}
+.secondary{display:inline-block;border:1px solid #596170;color:#e7eaf0;border-radius:10px;padding:10px 18px;margin:12px 8px 0 0;font-size:13px}
+section{padding:28px 0 36px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.section-head h2{font-size:21px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.search-row{display:flex;gap:10px;margin:18px 0}
+.search-row input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px;color:white;outline:none}
+.search-row input:focus{border-color:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{background:var(--panel);border:1px solid var(--line);color:#c6cedb;border-radius:30px;padding:6px 13px;font-size:12px;cursor:pointer}
+.filters button.active,.filters button:hover{background:rgba(228,59,79,.15);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#6a3440}
+.poster{height:150px;display:flex;align-items:end;padding:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#262d3c,#5a1d2c)}
+.poster:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.15);border-radius:50%;top:-85px;left:-30px;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
+.poster span{position:relative;font-size:23px;font-weight:900;text-shadow:0 3px 15px #000;direction:ltr}
+.poster.p2{background:linear-gradient(135deg,#132c43,#176c7a)}.poster.p3{background:linear-gradient(135deg,#32214d,#9a3e48)}.poster.p4{background:linear-gradient(135deg,#182d20,#8a6b27)}.poster.p5{background:linear-gradient(135deg,#25304c,#7b3548)}.poster.p6{background:linear-gradient(135deg,#2c2020,#a34a24)}.poster.p7{background:linear-gradient(135deg,#202c39,#3e6a76)}.poster.p8{background:linear-gradient(135deg,#291c36,#713e82)}
+.card-body{padding:12px}.card h3{margin:0 0 5px;font-size:14px}.meta{color:var(--muted);font-size:11px}.rating{color:#f3c76b;font-size:12px;margin-top:7px}
+.card button{margin-top:10px;width:100%;background:#1b2230;border:1px solid #30394a;color:#fff;border-radius:8px;padding:7px;cursor:pointer;font-size:12px}
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.list-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}
+.thumb{width:62px;height:62px;flex:none;border-radius:10px;background:linear-gradient(135deg,#572433,#172d42);display:grid;place-items:center;font-size:22px}
+.list-item h3{font-size:13px;margin:0 0 3px}.list-item p{font-size:11px;color:var(--muted);margin:0}
+.char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.char{border-radius:12px;padding:15px 10px;text-align:center;background:var(--panel2);border:1px solid var(--line)}
+.char strong{display:block;font-size:13px}.char small{color:var(--muted);font-size:10px}
+.vote{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.vote button{background:#242d3d;color:#fff;border:1px solid #39465b;border-radius:8px;padding:6px 12px;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0;color:var(--muted);font-size:11px;text-align:center}
+.notice{color:#8793a7;font-size:11px;margin-top:14px}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}nav{gap:12px}}
+@media(max-width:560px){.nav{height:65px}nav{display:none;position:absolute;top:65px;right:0;left:0;padding:16px 5%;background:#0d121b;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu-btn{display:block}.hero{padding-top:28px}.hero-box{min-height:300px}.section-head h2{font-size:18px}.char-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><b>OTAKU</b> WAR<span style="color:var(--red)">.</span></a>
+  <nav id="nav"><a href="#anime">معرفی انیمه</a><a href="#news">اخبار</a><a href="#characters">شخصیت‌ها</a><a href="#battle">نبردها</a></nav>
+  <button class="menu-btn" id="menuBtn">☰</button>
+ </div>
+</header>
+<main>
+ <div class="wrap hero">
+  <div class="hero-box">
+   <div class="hero-content">
+    <span class="tag">دنیای انیمه، یک‌جا</span>
+    <h1>به دنیای <span style="color:var(--red)">OTAKU WAR</span> خوش اومدی!</h1>
+    <p>اینجا می‌تونی انیمه‌های محبوبت رو کشف کنی، با شخصیت‌ها آشنا بشی، خبرهای دنیای انیمه رو دنبال کنی و وارد بحث‌های اوتاکویی بشی.</p>
+    <a class="primary" href="#anime">کشف انیمه‌ها</a>
+    <a class="secondary" href="#characters">گشت‌وگذار در سایت</a>
+   </div>
+  </div>
+ </div>
+
+ <section id="anime" class="wrap">
+  <div class="section-head"><div><h2>🎬 معرفی انیمه‌ها</h2><p>یه عنوان انتخاب کن و بیشتر درباره‌ش بدون.</p></div></div>
+  <div class="search-row"><input id="search" type="search" placeholder="جست‌وجوی نام انیمه..."></div>
+  <div class="filters" id="filters">
+   <button class="active" data-filter="all">همه</button><button data-filter="اکشن">اکشن</button><button data-filter="فانتزی">فانتزی</button><button data-filter="ماجراجویی">ماجراجویی</button><button data-filter="درام">درام</button>
+  </div>
+  <div class="grid" id="animeGrid">
+   <article class="card" data-name="جوجوتسو کایسن Jujutsu Kaisen" data-genre="اکشن فانتزی"><div class="poster"><span>JUJUTSU</span></div><div class="card-body"><h3>جوجوتسو کایسن</h3><div class="meta">اکشن · فانتزی · ماورایی</div><div class="rating">★ 8.5 / 10</div><button data-detail="جوجوتسو کایسن|یوجی ایتادوری وارد دنیای جادوگران جوجوتسو می‌شود؛ جایی که نفرین‌ها تهدیدی جدی برای انسان‌ها هستند.|اکشن، فانتزی، ماورایی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="حمله به تایتان Attack on Titan" data-genre="اکشن درام"><div class="poster p2"><span>進撃の巨人</span></div><div class="card-body"><h3>حمله به تایتان</h3><div class="meta">اکشن · درام · معمایی</div><div class="rating">★ 9.0 / 10</div><button data-detail="حمله به تایتان|در جهانی محصور پشت دیوارها، انسان‌ها برای بقا در برابر تایتان‌ها می‌جنگند.|اکشن، درام، معمایی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="وان پیس One Piece" data-genre="ماجراجویی اکشن"><div class="poster p3"><span>ONE PIECE</span></div><div class="card-body"><h3>وان پیس</h3><div class="meta">ماجراجویی · اکشن · کمدی</div><div class="rating">★ 9.0 / 10</div><button data-detail="وان پیس|مانکی دی. لوفی همراه خدمه‌اش سفری بزرگ را برای پیدا کردن گنج افسانه‌ای وان پیس آغاز می‌کند.|ماجراجویی، اکشن، کمدی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="شیطان کش Demon Slayer" data-genre="اکشن فانتزی"><div class="poster p4"><span>鬼滅の刃</span></div><div class="card-body"><h3>شیطان‌کش</h3><div class="meta">اکشن · فانتزی · تاریخی</div><div class="rating">★ 8.6 / 10</div><button data-detail="شیطان‌کش|تانجیرو برای نجات خواهرش و مقابله با شیاطین، راه دشواری را به‌عنوان شکارچی شیطان آغاز می‌کند.|اکشن، فانتزی، تاریخی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="هانتر هانتر Hunter x Hunter" data-genre="ماجراجویی اکشن"><div class="poster p5"><span>HUNTER × HUNTER</span></div><div class="card-body"><h3>هانتر × هانتر</h3><div class="meta">ماجراجویی · اکشن · فانتزی</div><div class="rating">★ 9.0 / 10</div><button data-detail="هانتر × هانتر|گن فریکس برای پیدا کردن پدرش، مسیر پرماجرای تبدیل شدن به یک هانتر را دنبال می‌کند.|ماجراجویی، اکشن، فانتزی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="دفترچه مرگ Death Note" data-genre="درام"><div class="poster p6"><span>DEATH NOTE</span></div><div class="card-body"><h3>دفترچه مرگ</h3><div class="meta">روان‌شناختی · معمایی · درام</div><div class="rating">★ 8.9 / 10</div><button data-detail="دفترچه مرگ|لایت یاگامی دفترچه‌ای مرموز پیدا می‌کند که زندگی او و نگاهش به عدالت را تغییر می‌دهد.|روان‌شناختی، معمایی، درام">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="بلیچ Bleach" data-genre="اکشن فانتزی"><div class="poster p7"><span>BLEACH</span></div><div class="card-body"><h3>بلیچ</h3><div class="meta">اکشن · فانتزی · ماورایی</div><div class="rating">★ 8.2 / 10</div><button data-detail="بلیچ|ایچیگو کوروساکی پس از آشنایی با یک شینیگامی، وارد نبردی میان جهان انسان‌ها و ارواح می‌شود.|اکشن، فانتزی، ماورایی">مشاهده معرفی</button></div></article>
+   <article class="card" data-name="ری زیرو Re Zero" data-genre="فانتزی درام"><div class="poster p8"><span>RE:ZERO</span></div><div class="card-body"><h3>ری: زیرو</h3><div class="meta">فانتزی · درام · ماجراجویی</div><div class="rating">★ 8.1 / 10</div><button data-detail="ری: زیرو|سوبارو ناگهان به دنیایی دیگر منتقل می‌شود و با قدرتی عجیب، تلاش می‌کند سرنوشت اتفاقات را تغییر دهد.|فانتزی، درام، ماجراجویی">مشاهده معرفی</button></div></article>
+  </div>
+  <div class="empty" id="empty">موردی پیدا نشد؛ اسم دیگری رو امتحان کن.</div>
+ </section>
+
+ <section id="news" class="wrap">
+  <div class="section-head"><div><h2>📰 اخبار و مطالب</h2><p>بخش نمونه برای انتشار خبرهای جدید سایت.</p></div></div>
+  <div class="two-col">
+   <div class="panel">
+    <div class="list-item"><div class="thumb">📅</div><div><h3>تقویم پخش انیمه‌ها</h3><p>اینجا می‌تونی تاریخ پخش قسمت‌ها و فصل‌های جدید رو منتشر کنی.</p></div></div>
+    <div class="list-item"><div class="thumb">✨</div><div><h3>معرفی آثار کمترشناخته‌شده</h3><p>برای اوتاکوهایی که دنبال تجربه‌های تازه هستن.</p></div></div>
+    <div class="list-item"><div class="thumb">🎞️</div><div><h3>نگاهی به فصل‌های جدید</h3><p>معرفی و بررسی کوتاه آثار تازه، همراه با منبع خبر.</p></div></div>
+   </div>
+   <div class="panel">
+    <h3 style="margin-top:0">⭐ پیشنهاد سردبیر</h3>
+    <p style="color:var(--muted);font-size:13px">هر هفته یک انیمه رو انتخاب کن و با یک معرفی کوتاه، دلیل پیشنهادش رو برای مخاطب‌ها توضیح بده.</p>
+    <div class="tag">ایده برای محتوای هفتگی</div>
+    <p class="notice">این مطالب نمونه‌اند و خبر روز محسوب نمی‌شن؛ خبرهای واقعی رو بعداً به این بخش اضافه کن.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="characters" class="wrap">
+  <div class="section-head"><div><h2>👑 شخصیت‌های محبوب</h2><p>معرفی شخصیت‌ها و توانایی‌هاشون.</p></div></div>
+  <div class="char-grid">
+   <div class="char"><strong>گوجو ساتورو</strong><small>Jujutsu Kaisen</small></div>
+   <div class="char"><strong>سوکونا</strong><small>Jujutsu Kaisen</small></div>
+   <div class="char"><strong>تانجیرو کامادو</strong><small>Demon Slayer</small></div>
+   <div class="char"><strong>میکاسا آکرمن</strong><small>Attack on Titan</small></div>
+   <div class="char"><strong>لایت یاگامی</strong><small>Death Note</small></div>
+   <div class="char"><strong>زورو</strong><small>One Piece</small></div>
+  </div>
+ </section>
+
+ <section id="battle" class="wrap">
+  <div class="section-head"><div><h2>⚔️ دوئل اوتاکویی</h2><p>برای سرگرمی، به یکی از گزینه‌ها رأی بده.</p></div></div>
+  <div class="panel">
+   <div class="vote"><span>گوجو ساتورو در برابر سوکونا</span><button class="voteBtn">رأی می‌دم</button></div>
+   <div class="vote"><span>زورو در برابر سانجی</span><button class="voteBtn">رأی می‌دم</button></div>
+   <div class="vote"><span>گن در برابر کیلوا</span><button class="voteBtn">رأی می‌دم</button></div>
+   <p class="notice" id="voteNotice">رأی‌ها در این پیش‌نمایش فقط نمایشی هستن و ذخیره یا ارسال نمی‌شن.</p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">OTAKU WAR © 2026 — ساخته‌شده برای دوست‌داران انیمه<br><span>نسخه نمایشی؛ برای انتشار عمومی باید محتوا، تصاویر و امکانات مدیریتی تکمیل شوند.</span></div></footer>
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;place-items:center;padding:20px">
+ <div style="width:min(100%,440px);background:#121824;border:1px solid #394354;border-radius:18px;padding:23px;position:relative">
+  <button id="closeModal" style="position:absolute;left:14px;top:12px;background:#273143;color:white;border:0;border-radius:8px;padding:5px 10px;cursor:pointer">✕</button>
+  <span class="tag">معرفی انیمه</span><h2 id="modalTitle" style="font-size:22px;margin:14px 0 5px"></h2>
+  <p id="modalDesc" style="color:#c4ccda;font-size:14px"></p><small id="modalGenre" style="color:#ff8794"></small>
+ </div>
+</div>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('#animeGrid .card')], empty=document.getElementById('empty');
+let active='all';
+function filterCards(){let q=search.value.trim().toLowerCase(),count=0;cards.forEach(c=>{let okName=c.dataset.name.toLowerCase().includes(q),okGenre=active==='all'||c.dataset.genre.includes(active);c.style.display=okName&&okGenre?'':'none';if(okName&&okGenre)count++});empty.style.display=count?'none':'block'}
+search.addEventListener('input',filterCards);
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#filters .active').classList.remove('active');b.classList.add('active');active=b.dataset.filter;filterCards()}));
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{let [t,d,g]=b.dataset.detail.split('|');document.getElementById('modalTitle').textContent=t;document.getElementById('modalDesc').textContent=d;document.getElementById('modalGenre').textContent=g;modal.style.display='grid'}));
+document.getElementById('closeModal').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+document.querySelectorAll('.voteBtn').forEach(b=>b.addEventListener('click',()=>{document.getElementById('voteNotice').textContent='رأی نمایشی ثبت شد؛ برای رأی‌گیری واقعی باید سایت به پایگاه داده متصل شود.';b.textContent='ثبت شد';b.disabled=true}));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
